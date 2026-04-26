@@ -23,10 +23,11 @@ filtered_measurements as (
     select 
         id_sensor,
         dt_start,
-        value,
-        create_dtm
+        argMax(value, create_dtm) as actual_value, 
+        max(create_dtm) as max_create_dtm
     from {{ ref('fct_measurement') }}
     where value >= 0
+    group by id_sensor, dt_start
 ),
 
 joined_data as (
@@ -34,8 +35,8 @@ joined_data as (
         dc.year as year,
         dc.month as month,
         dc.week_number as week_number,
-        fm.value as value,
-        fm.create_dtm as create_dtm,
+        fm.actual_value as value,
+        fm.max_create_dtm as create_dtm,
         ds.parameter_name as parameter_name,
         ds.id_sensor as id_sensor,
         dl.id_location as id_location,
