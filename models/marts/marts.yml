@@ -1,0 +1,95 @@
+version: 2
+
+models:
+  - name: mart_air_quality_weekly
+    description: >
+      Витрина еженедельных агрегатов качества воздуха 
+    columns:
+      - name: year
+        description: Год
+        tests:
+          - not_null
+      - name: month
+        description: Месяц
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 1
+              max_value: 12
+      - name: week_number
+        description: Номер недели 
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 1
+              max_value: 53
+      - name: id_sensor
+        description: ID датчика из API OpenAQ
+      - name: id_location
+        description: ID локации из API OpenAQ
+        tests:
+          - not_null
+      - name: location_name
+        description: Название точки сбора измерений
+      - name: location_locality
+        description: Название населенного пункта точки сбора измерений
+      - name: location_country
+        description: Название страны точки сбора измерений
+      - name: parameter_name
+        description: Название измеряемого параметра
+      - name: avg_value
+        description: Среднее арифметическое значение показателя за неделю (исключая значения <= 0)
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              inclusive: false
+      - name: max_value
+        description: Максимальное значение показателя за неделю
+      - name: min_value
+        description: Минимальное значение показателя за неделю
+      - name: measurements_count
+        description: Количество замеров, вошедших в агрегат
+        tests:
+          - not_null
+      - name: max_create_dtm
+        description: Время создания посленей записи в fct_measurement использованной для формирования витрины
+
+  - name: mart_air_quality_monthly
+    description: >
+      Витрина ежемесячных агрегатов качества воздуха
+    columns:
+      - name: year
+        description: Год
+      - name: month
+        description: Месяц
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 1
+              max_value: 12
+      - name: id_sensor
+        description: ID датчика из API OpenAQ
+      - name: id_location
+        description: ID локации из API OpenAQ
+      - name: location_name
+        description: Название точки сбора измерений
+      - name: location_locality
+        description: Название населенного пункта точки сбора измерений
+      - name: location_country
+        description: Название страны точки сбора измерений
+      - name: parameter_name
+        description: Название измеряемого параметра
+      - name: max_value
+        description: Максимальное значение показателя за месяц
+      - name: min_value
+        description: Минимальное значение показателя за месяц
+      - name: avg_value
+        description: Взвешенное среднее значение показателя за месяц
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              inclusive: false
+      - name: total_measurements
+        description: Общее количество замеров за месяц
+      - name: max_create_dtm
+        description: Время создания посленей записи в fct_measurement использованной для формирования витрины

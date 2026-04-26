@@ -1,0 +1,5 @@
+version: 2
+
+data_tests:
+  - name: assert_monthly_vs_weekly_totals
+    description: "Проверка, что сумма количества измерений в еженедельной и ежемесячной витринах совпадает"

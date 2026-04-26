@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: Таблица-справочник временных отметок
+    columns:
+      - name: dt
+        description: Временная отметка с точностью до секунды
+      - name: date
+        description: Дата
+      - name: year
+        description: Год
+      - name: month
+        description: Месяц
+      - name: day
+        description: День
+      - name: hour
+        description: Час
+      - name: minute
+        description: Минута
+      - name: second
+        description: Секунда
+      - name: week_number
+        description: Номер недели в году
+      - name: day_of_week
+        description: День недели
+      - name: create_dtm
+        description: Время загрузки записи-источника в БД
+
+  - name: dim_sensor
+    description: Таблица-справочник датчиков
+    columns:
+    - name: id_sensor
+      description: ID датчика из API OpenAQ
+    - name: id_location
+      description: ID локации из API OpenAQ
+    - name: parameter_name
+      description: Название измеряемого параметра
+    - name: create_dtm
+      description: Время загрузки записи-источника в БД
+
+  - name: dim_location
+    description: Таблица-справочник датчиков
+    columns:
+    - name: id_location
+      description: ID локации из API OpenAQ
+    - name: location_name
+      description: Название точки сбора измерений
+    - name: location_locality
+      description: Название населенного пункта точки сбора измерений
+    - name: location_country
+      description: Название страны точки сбора измерений
+    - name: create_dtm
+      description: Время загрузки записи-источника в БД 
+
+  - name: fct_measurement
+    description: Таблица фактов измерений
+    columns:
+    - name: dt_start
+      description: Время начала сбора измерений
+    - name: dt_end
+      description: Время окончания сбора измерений
+    - name: id_sensor
+      description: ID датчика из API OpenAQ
+    - name: value
+      description: Среднее арифметическое значение измеряемого параметра за время сбора
+    - name: create_dtm
+      description: Время загрузки записи-источника в БД 
+  
+
+

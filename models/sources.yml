@@ -1,0 +1,27 @@
+version: 2
+
+sources:
+  - name: ods
+    database: ods
+    tables:
+      - name: openaq_data
+        description: Таблица сырых данных датчиков
+        columns:
+          - name: location_id
+            description: ID локации из API OpenAQ
+          - name: location_name
+            description: Название станции датчика
+          - name: location_locality
+            description: Название населенного пункта
+          - name: location_country
+            description: Страна локализации
+          - name: start_dt
+            description: Время начала показания датчика (UTC)
+          - name: end_dt
+            description: Время окончания показания датчика (UTC)
+          - name: parameter_name
+            description: Название измеряемого параметра
+          - name: value
+            description: Значение измеренного параметра
+          - name: create_dtm
+            description: Время загрузки записи в БД
